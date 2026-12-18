@@ -1,0 +1,51 @@
+{
+  "source_sha256": "d6fa17e76d449d2ab1ee79246263f80e1c083571998b349f79894b942ee9e0d1",
+  "local": {
+    "direct_mode_tests_passed": 24,
+    "direct_mode_tests_failed": 0,
+    "test_command": "GENVM_VERSION=v0.6.0-rc19 python -m pytest -q",
+    "genvm_validation": "Contract loaded and executed by GenVM v0.6.0-rc19 in 24 Direct Mode tests",
+    "sdk_bundle": "v0.6.0-rc19",
+    "genlayer_test": "0.30.2",
+    "genlayer_py": "0.19.2",
+    "python": "3.12.10"
+  },
+  "live_dns_replay": {
+    "command": "GENVM_VERSION=v0.6.0-rc19 python scripts/replay_dns.py",
+    "sources": [
+      "https://dns.google/resolve?name=example.com&type=TXT",
+      "https://dns.adguard.com/resolve?name=example.com&type=TXT"
+    ],
+    "validators_agreed": true,
+    "receipts": [
+      {
+        "number": 1,
+        "decision": {
+          "domain": "example.com",
+          "token": "v=spf1 -all",
+          "sources": {
+            "adguard": {"present": true, "count": 1, "records": ["_k2n1y4vw3qtb4skdx9e7dxt97qrmmq9", "v=spf1 -all"]},
+            "google": {"present": true, "count": 1, "records": ["_k2n1y4vw3qtb4skdx9e7dxt97qrmmq9", "v=spf1 -all"]}
+          },
+          "admitted": true,
+          "reason": ""
+        }
+      },
+      {
+        "number": 1,
+        "decision": {
+          "domain": "example.com",
+          "token": "gl-nonexistent-proof-token",
+          "sources": {
+            "adguard": {"present": false, "count": 0, "records": ["_k2n1y4vw3qtb4skdx9e7dxt97qrmmq9", "v=spf1 -all"]},
+            "google": {"present": false, "count": 0, "records": ["_k2n1y4vw3qtb4skdx9e7dxt97qrmmq9", "v=spf1 -all"]}
+          },
+          "admitted": false,
+          "reason": "token_absent"
+        }
+      }
+    ],
+    "full_output": "evidence/replay_output.json"
+  },
+  "studio_dev_finalized_report": "not yet deployed; see evidence/local-verification.md"
+}

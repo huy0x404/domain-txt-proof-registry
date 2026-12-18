@@ -1,0 +1,12 @@
+.venv/
+artifacts/
+__pycache__/
+*.pyc
+.pytest_cache/
+verify_*.txt
+pytest_*.txt
+replay_*.txt
+.env
+
+# personal submission notes
+SUBMISSION.md

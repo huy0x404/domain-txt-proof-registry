@@ -1,0 +1,56 @@
+[
+  {
+    "decision": {
+      "admitted": true,
+      "domain": "example.com",
+      "reason": "",
+      "sources": {
+        "adguard": {
+          "count": 1,
+          "present": true,
+          "records": [
+            "_k2n1y4vw3qtb4skdx9e7dxt97qrmmq9",
+            "v=spf1 -all"
+          ]
+        },
+        "google": {
+          "count": 1,
+          "present": true,
+          "records": [
+            "_k2n1y4vw3qtb4skdx9e7dxt97qrmmq9",
+            "v=spf1 -all"
+          ]
+        }
+      },
+      "token": "v=spf1 -all"
+    },
+    "number": 1
+  },
+  {
+    "decision": {
+      "admitted": false,
+      "domain": "example.com",
+      "reason": "token_absent",
+      "sources": {
+        "adguard": {
+          "count": 0,
+          "present": false,
+          "records": [
+            "_k2n1y4vw3qtb4skdx9e7dxt97qrmmq9",
+            "v=spf1 -all"
+          ]
+        },
+        "google": {
+          "count": 0,
+          "present": false,
+          "records": [
+            "_k2n1y4vw3qtb4skdx9e7dxt97qrmmq9",
+            "v=spf1 -all"
+          ]
+        }
+      },
+      "token": "gl-nonexistent-proof-token"
+    },
+    "number": 1
+  }
+]
